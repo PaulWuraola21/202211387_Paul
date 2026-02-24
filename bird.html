@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Graphic Studio</title>
+<style>
+/* ===== GENERAL ===== */
+body{margin:0;font-family:Arial, Helvetica, sans-serif;}
+
+/* ===== PAGE SECTIONS ===== */
+#preHome, #loginPage, #signUpPage{height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#111,#00d4ff);}
+#loginPage, #signUpPage, #homePage{display:none;}
+
+/* ===== BUTTONS ===== */
+button{padding:12px 20px;margin:10px;font-weight:bold;background:#00d4ff;color:white;border:none;border-radius:5px;cursor:pointer;}
+button:hover{background:#0099cc;}
+
+/* ===== FORM BOX ===== */
+.form-box{background:white;padding:40px;border-radius:10px;width:300px;text-align:center;box-shadow:0 0 20px rgba(0,0,0,0.3);}
+.form-box input{width:100%;padding:10px;margin:10px 0;}
+.form-box button{width:100%;padding:10px;background:#00d4ff;border:none;color:white;font-weight:bold;cursor:pointer;}
+.form-box p{margin-top:10px;}
+.form-box a{color:#00d4ff;cursor:pointer;text-decoration:none;}
+.form-box a:hover{text-decoration:underline;}
+
+/* ===== NAVBAR ===== */
+nav{background:#111;color:white;display:flex;justify-content:space-between;padding:15px 40px;align-items:center;}
+nav ul{list-style:none;display:flex;margin:0;padding:0;}
+nav ul li{margin-left:20px;}
+nav a{color:white;text-decoration:none;}
+nav a:hover{color:#00d4ff;}
+
+/* ===== SLIDER ===== */
+.slider{height:400px;position:relative;overflow:hidden;}
+.slide{position:absolute;width:100%;height:100%;opacity:0;transition:1s;}
+.slide img{width:100%;height:400px;object-fit:cover;}
+.active{opacity:1;}
+
+/* ===== SECTIONS ===== */
+section{padding:40px;text-align:center;}
+.services{background:#f4f4f4;}
+.card{display:inline-block;width:250px;background:#00d4ff;color:white;padding:20px;margin:15px;border-radius:10px;}
+footer{background:#111;color:white;text-align:center;padding:15px;}
+</style>
+</head>
+<body>
+
+<!-- ===== PRE-HOME LANDING PAGE ===== -->
+<div id="preHome">
+<div class="form-box">
+<h1>Welcome to Creative Studio</h1>
+<button onclick="showLogin()">Login</button>
+<button onclick="showSignUp()">Sign Up</button>
+</div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+<div class="form-box">
+<h2>Login</h2>
+<form onsubmit="login(event)">
+<input type="text" placeholder="Username" required>
+<input type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+<p>Don't have an account? <a onclick="showSignUp()">Sign Up</a></p>
+</div>
+</div>
+
+<!-- ===== SIGN-UP PAGE ===== -->
+<div id="signUpPage">
+<div class="form-box">
+<h2>Sign Up</h2>
+<form onsubmit="signUp(event)">
+<input type="text" placeholder="Username" required>
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<button type="submit">Sign Up</button>
+</form>
+<p>Already have an account? <a onclick="showLogin()">Login</a></p>
+</div>
+</div>
+
+<!-- ===== MAIN HOME PAGE ===== -->
+<div id="homePage">
+<nav>
+<h2>BIG BIRD</h2>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#services">Our Services</a></li>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#help">Help</a></li>
+<li><a href="#" onclick="showSignUp()">&#128100; Sign Up</a></li>
+<li><a href="#" onclick="logout()">Logout</a></li>
+</ul>
+</nav>
+
+<!-- IMAGE SLIDER -->
+<div class="slider">
+<div class="slide active"><img src="https://picsum.photos/id/1015/1200/400"></div>
+<div class="slide"><img src="https://picsum.photos/id/1025/1200/400"></div>
+<div class="slide"><img src="https://picsum.photos/id/1035/1200/400"></div>
+</div>
+
+<section>
+<h1>Welcome to BIG BIRD STUDIO</h1>
+<p>Graphic design transforms creativity into visual communication. We create logos, branding, posters, and digital experiences that make businesses stand out professionally.</p>
+</section>
+
+<section class="services" id="services">
+<h1>Our Services</h1>
+<div class="card"><h3>Logo Design</h3><p>Professional brand logos.</p></div>
+<div class="card"><h3>Brand Identity</h3><p>Complete business branding.</p></div>
+<div class="card"><h3>Social Media Design</h3><p>Creative marketing visuals.</p></div>
+<div class="card"><h3>Web Design</h3><p>Modern responsive websites.</p></div>
+</section>
+
+<section id="contact">
+<h1>Contact Us</h1>
+<p>Email: Bigbirdstudio@email.com</p>
+<p>Phone: +250 788 000 000</p>
+<p>Kigali, Rwanda</p>
+</section>
+
+<section id="help">
+<h1>Help Center</h1>
+<p>Need assistance? Our support team is ready to help you.</p>
+</section>
+
+<footer>
+<p>© 2026 Creative Studio</p>
+</footer>
+</div>
+
+<script>
+/* SHOW PAGES */
+function showLogin(){
+document.getElementById("preHome").style.display="none";
+document.getElementById("signUpPage").style.display="none";
+document.getElementById("loginPage").style.display="flex";
+}
+function showSignUp(){
+document.getElementById("preHome").style.display="none";
+document.getElementById("loginPage").style.display="none";
+document.getElementById("signUpPage").style.display="flex";
+}
+
+/* LOGIN */
+function login(event){
+event.preventDefault();
+document.getElementById("loginPage").style.display="none";
+document.getElementById("signUpPage").style.display="none";
+document.getElementById("homePage").style.display="block";
+}
+
+/* SIGN-UP */
+function signUp(event){
+event.preventDefault();
+alert("Account created successfully!");
+document.getElementById("signUpPage").style.display="none";
+document.getElementById("homePage").style.display="block";
+}
+
+/* LOGOUT */
+function logout(){
+document.getElementById("homePage").style.display="none";
+document.getElementById("preHome").style.display="flex";
+}
+
+/* IMAGE SLIDER */
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},3000);
+</script>
+
+</body>
+</html>
